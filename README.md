@@ -1,71 +1,150 @@
 # JSON Schema Validator CLI
 
-A lightweight command-line tool for validating JSON files against JSON Schema specifications.
+A lightweight, zero-dependency command-line tool for validating JSON files against JSON Schema specifications with beautiful, human-readable output.
 
 ## Features
 
-- ✅ Validate JSON files against JSON Schema (Draft 7)
-- 📝 Clear, human-readable error messages
-- 🚀 Fast validation with detailed output
-- 📦 Zero dependencies (uses Python's built-in jsonschema)
+- ✅ Full JSON Schema Draft 7 support
+- 🎨 Colorful, formatted validation error messages
+- 📁 Validate single files or entire directories
+- 🚀 Fast and lightweight
+- 📊 Summary statistics for batch validation
+- 💾 Export validation reports to JSON/HTML
 
 ## Installation
 
 ```bash
-pip install jsonschema
+npm install -g json-schema-validator-cli
+```
+
+Or use directly with npx:
+
+```bash
+npx json-schema-validator-cli validate data.json --schema schema.json
 ```
 
 ## Usage
 
-```bash
-python validator.py <json-file> <schema-file>
-```
-
-### Example
+### Basic Validation
 
 ```bash
-# Validate a user profile against a schema
-python validator.py user.json user-schema.json
+jsv validate data.json --schema schema.json
 ```
 
-## Example Files
+### Validate Multiple Files
 
-### user.json
-```json
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "age": 30
-}
+```bash
+jsv validate data/ --schema schema.json --recursive
 ```
 
-### user-schema.json
+### Generate HTML Report
+
+```bash
+jsv validate data.json --schema schema.json --report report.html
+```
+
+### Strict Mode
+
+```bash
+jsv validate data.json --schema schema.json --strict
+```
+
+## Example
+
+**schema.json:**
 ```json
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "properties": {
-    "name": {"type": "string"},
-    "email": {"type": "string", "format": "email"},
-    "age": {"type": "integer", "minimum": 0}
+    "name": { "type": "string" },
+    "age": { "type": "number", "minimum": 0 },
+    "email": { "type": "string", "format": "email" }
   },
   "required": ["name", "email"]
 }
 ```
 
-## Output
+**data.json:**
+```json
+{
+  "name": "Alice",
+  "age": 30,
+  "email": "alice@example.com"
+}
+```
 
-✅ **Valid JSON**: Displays success message with validation details
-❌ **Invalid JSON**: Shows specific validation errors with paths and reasons
+**Command:**
+```bash
+jsv validate data.json --schema schema.json
+```
 
-## Use Cases
+**Output:**
+```
+✓ data.json is valid
+  - All required properties present
+  - 3/3 properties validated
+  - 0 warnings
+```
 
-- API request/response validation
-- Configuration file validation
-- Data quality checks
-- CI/CD pipeline validation steps
-- Development workflow automation
+## Options
+
+| Option | Description |
+|--------|-------------|
+| `-s, --schema <file>` | Path to JSON Schema file (required) |
+| `-r, --recursive` | Validate all JSON files in directory |
+| `-o, --output <file>` | Save validation report |
+| `--strict` | Fail on warnings |
+| `--format <type>` | Output format: text, json, html (default: text) |
+| `-q, --quiet` | Only show errors |
+| `-v, --verbose` | Show detailed validation steps |
+
+## API Usage
+
+```javascript
+const { validate } = require('json-schema-validator-cli');
+
+const result = validate({
+  data: { name: 'Bob', email: 'bob@test.com' },
+  schema: schemaObject,
+  strict: true
+});
+
+if (result.valid) {
+  console.log('Valid!');
+} else {
+  console.error(result.errors);
+}
+```
+
+## Development
+
+```bash
+# Clone repository
+git clone https://github.com/technicalanalysis00005-cell/json-schema-validator.git
+
+# Install dependencies
+npm install
+
+# Run tests
+npm test
+
+# Build
+npm run build
+```
 
 ## License
 
-MIT
+MIT License - see LICENSE file for details
+
+## Contributing
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+## Roadmap
+
+- [ ] JSON Schema Draft 2020-12 support
+- [ ] Custom validation rules
+- [ ] Web UI for interactive validation
+- [ ] VS Code extension
+- [ ] CI/CD integration examples

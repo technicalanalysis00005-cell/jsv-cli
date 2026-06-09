@@ -1,18 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "User Profile",
-  "description": "Schema for validating user profile data",
   "type": "object",
+  "title": "User Schema",
+  "description": "Schema for validating user data",
   "properties": {
     "name": {
       "type": "string",
       "minLength": 1,
+      "maxLength": 100,
       "description": "User's full name"
-    },
-    "email": {
-      "type": "string",
-      "format": "email",
-      "description": "User's email address"
     },
     "age": {
       "type": "integer",
@@ -20,14 +16,24 @@
       "maximum": 150,
       "description": "User's age in years"
     },
-    "address": {
-      "type": "object",
-      "properties": {
-        "street": {"type": "string"},
-        "city": {"type": "string"},
-        "zipcode": {"type": "string", "pattern": "^[0-9]{5}$"}
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "User's email address"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "inactive", "pending"],
+      "description": "User account status"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
       },
-      "required": ["city"]
+      "minItems": 0,
+      "maxItems": 10,
+      "description": "User tags"
     }
   },
   "required": ["name", "email"],
